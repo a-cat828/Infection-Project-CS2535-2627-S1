@@ -1,6 +1,10 @@
 import intups as I
 import random
 from itertools import product
+import time
+def run():
+    global start_time
+    start_time = time.strftime("%S")
 def make_pop_dictionary():
     global population
     population = [
@@ -38,3 +42,16 @@ def recovery():
     for i in len(population):
         if population[i]["status"] == "infected" and I.recoverability <=random.randint(1,100):
             population[i]["status"] = ""
+
+def day():
+    while True:
+        day_start()
+        if int(time.strftime("%S")) - int(start_time) == 5:
+            day_end()
+
+def day_end():
+    Infection_checks()
+    death()
+    recovery()
+def day_start():
+    pass

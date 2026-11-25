@@ -47,7 +47,7 @@ This project combines functions, modules, lists, dictionaries, and file handling
 ### Simulation Visualization and Controls
 
 * [x] People are displayed visually in a Pygame window.
-* [ ] People start at randomly selected positions.
+* [x] People start at randomly selected positions.
 * [ ] People move in randomly selected directions rather than all moving in the same direction.
 * [ ] Dead people do not move.
 * [ ] Infected, recovered, susceptible, and dead people each have a different display colour.

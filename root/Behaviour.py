@@ -98,3 +98,7 @@ def make_pop_pygame():
             # Fill first, then draw the outline over the fill.
             pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
             pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)
+def randomly_selected_positions():
+    for i in len(population):
+        population[i]["x posititon"] =random.randint(0,800)
+        population[i]["y posititon"] = random.randint(0, 600)

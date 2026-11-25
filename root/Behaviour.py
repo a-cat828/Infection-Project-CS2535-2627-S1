@@ -28,7 +28,7 @@ def successfully_infected():
 def Infection_checks():
     global population, combination
     for combination in product(population,population):
-        if population[combination[0]]["status"] == "dead" or population[combination[1]]["status"] == "dead":
+        if population[combination[0]]["status"] == "dead" or population[combination[1]]["status"] == "dead"  or population[combination[0]]["status"] == "recovered" or population[combination[1]]["status"] == "recovered" :
             pass
         elif (population[combination[0]]["status"] == "infected" or population[combination[1]]["status"] == "infected") and ((abs(population[combination[0]]["x posititon"] - population[combination[1]]["x posititon"]) >= I.transmissibility) or (abs(population[combination[0]]["y posititon"] - population[combination[1]]["y posititon"]) >= I.transmissibility)):
             population[combination[0]]["status"] = "infected"
@@ -42,7 +42,7 @@ def death():
 def recovery():
     for i in len(population):
         if population[i]["status"] == "infected" and I.recoverability <=random.randint(1,100):
-            population[i]["status"] = ""
+            population[i]["status"] = "recovered"
 
 def day():
     while True:
@@ -83,6 +83,16 @@ def make_pop_pygame():
             radius = 1
             fill_colour = (0, 0, 0)
             stroke_colour = (0, 0, 0)
+            stroke_width = 0.1
+
+            # Fill first, then draw the outline over the fill.
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)
+        elif population[i]["status"] == "recovered":
+            centre = (population[i]["x position"], population[i]["Y position"])
+            radius = 1
+            fill_colour = (255, 236, 64)
+            stroke_colour = (225, 236, 64)
             stroke_width = 0.1
 
             # Fill first, then draw the outline over the fill.

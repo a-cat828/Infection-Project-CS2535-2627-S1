@@ -42,11 +42,11 @@ This project combines functions, modules, lists, dictionaries, and file handling
 * [x] After an immune person is successfully infected from a regular infection check, check to see if their immunity protects them using the immunity efficacy percentage.
 * [x] Daily death checks for infected people use the user's lethality percentage.
 * [x] Daily recovery checks for infected people use the user's recoverability percentage.
-* [ ] A timer is used to simulate days where each day represents 5 seconds of normal time.
+* [x] A timer is used to simulate days where each day represents 5 seconds of normal time.
 
 ### Simulation Visualization and Controls
 
-* [ ] People are displayed visually in a Pygame window.
+* [x] People are displayed visually in a Pygame window.
 * [ ] People start at randomly selected positions.
 * [ ] People move in randomly selected directions rather than all moving in the same direction.
 * [ ] Dead people do not move.

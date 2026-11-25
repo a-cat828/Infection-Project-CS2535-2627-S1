@@ -2,6 +2,7 @@ import intups as I
 import random
 from itertools import product
 import time
+import pygame
 def run():
     global start_time
     start_time = time.strftime("%S")
@@ -55,3 +56,35 @@ def day_end():
     recovery()
 def day_start():
     pass
+def make_pop_pygame():
+    for i in len(population):
+        if population[i]["status"] == "":
+            centre = (population[i]["x position"], population[i]["Y position"])
+            radius = 1
+            fill_colour = (0, 150, 0)
+            stroke_colour = (0, 150, 0)
+            stroke_width = 0.1
+
+            # Fill first, then draw the outline over the fill.
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)
+        elif population[i]["status"] == "infected":
+            centre = (population[i]["x position"], population[i]["Y position"])
+            radius = 1
+            fill_colour = (150, 0, 0)
+            stroke_colour = (0, 0, 0)
+            stroke_width = 0.1
+
+            # Fill first, then draw the outline over the fill.
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)
+        elif population[i]["status"] == "dead":
+            centre = (population[i]["x position"], population[i]["Y position"])
+            radius = 1
+            fill_colour = (0, 0, 0)
+            stroke_colour = (0, 0, 0)
+            stroke_width = 0.1
+
+            # Fill first, then draw the outline over the fill.
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
+            pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)

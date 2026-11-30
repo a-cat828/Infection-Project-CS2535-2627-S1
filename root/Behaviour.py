@@ -47,17 +47,30 @@ def recovery():
             population[i]["status"] = "recovered"
 
 def day():
+    day_num = 0
     while True:
         day_start()
         if int(time.strftime("%S")) - int(start_time) == 5:
             day_end()
+            day_num = day_num + 1
+            screen.blit(pygame.font.SysFont(None, 36).render(f"day number = {day_num}", True, (225, 225, 225)),
+                        (200, 200))
+
 
 def day_end():
     Infection_checks()
     death()
     recovery()
 def day_start():
-    pass
+    make_pop_dictionary()
+    make_immune()
+    randomly_selected_positions()
+    make_pop_pygame()
+    randomly_move()
+    make_pop_pygame()
+    Infection_checks()
+    check_pop()
+    the_text()
 def make_pop_pygame():
     for i in len(population):
         if population[i]["status"] == "":

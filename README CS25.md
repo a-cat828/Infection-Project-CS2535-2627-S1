@@ -51,7 +51,7 @@ This project combines functions, modules, lists, dictionaries, and file handling
 * [x] People move in randomly selected directions rather than all moving in the same direction.
 * [x] Dead people do not move.
 * [x] Infected, recovered, susceptible, and dead people each have a different display colour.
-* [ ] The population count for each status remains visible on screen during the simulation.
+* [x] The population count for each status remains visible on screen during the simulation.
 * [ ] The simulation day count remains visible on screen during the simulation.
 * [ ] Pressing `s` saves the simulation's state and input settings to a JSON file.
 * [ ] The JSON save includes the filename or path of the CSV currently recording the simulation's data.

@@ -1,3 +1,5 @@
+from pygame.examples.headless_no_windows_needed import screen
+
 import intups as I
 import random
 from itertools import product
@@ -110,4 +112,22 @@ def randomly_move():
         else:
             population[i]["x posititon"] = population[i]["x posititon"] + random.randint(-5,5)
             population[i]["y posititon"] =population[i]["y posititon"] + random.randint(-5, 5)
-        
+def check_pop():
+    global num_infected, num_recovered, num_normal, num_dead
+    for i in len(population):
+        if population[i]["status"] == "infected":
+            num_infected = num_infected + 1
+        elif population[i]["status"] == "dead":
+            num_dead = num_dead + 1
+        elif population[i]["status"] == "recovered":
+            num_recovered = num_recovered + 1
+        elif population[i]["status"] == "":
+            num_normal = num_normal + 1
+def the_text():
+    screen.blit(pygame.font.SysFont(None, 36).render(f"infected = {num_infected}", True, (225,225,225)), (200,200))
+
+    screen.blit(pygame.font.SysFont(None, 36).render(f"dead = {num_dead}", True, (225, 225, 225)), (200, 190))
+
+    screen.blit(pygame.font.SysFont(None, 36).render(f"recovered = {num_recovered}", True, (225, 225, 225)), (200, 180))
+
+    screen.blit(pygame.font.SysFont(None, 36).render(f"status = {num_normal}", True, (225, 225, 225)), (200, 170))

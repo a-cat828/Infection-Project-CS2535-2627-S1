@@ -102,3 +102,12 @@ def randomly_selected_positions():
     for i in len(population):
         population[i]["x posititon"] =random.randint(0,800)
         population[i]["y posititon"] = random.randint(0, 600)
+
+def randomly_move():
+    for i in len(population):
+        if population[i]["status"] == "dead":
+            pass
+        else:
+            population[i]["x posititon"] = population[i]["x posititon"] + random.randint(-5,5)
+            population[i]["y posititon"] =population[i]["y posititon"] + random.randint(-5, 5)
+        

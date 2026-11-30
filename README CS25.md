@@ -48,9 +48,9 @@ This project combines functions, modules, lists, dictionaries, and file handling
 
 * [x] People are displayed visually in a Pygame window.
 * [x] People start at randomly selected positions.
-* [ ] People move in randomly selected directions rather than all moving in the same direction.
-* [ ] Dead people do not move.
-* [ ] Infected, recovered, susceptible, and dead people each have a different display colour.
+* [x] People move in randomly selected directions rather than all moving in the same direction.
+* [x] Dead people do not move.
+* [x] Infected, recovered, susceptible, and dead people each have a different display colour.
 * [ ] The population count for each status remains visible on screen during the simulation.
 * [ ] The simulation day count remains visible on screen during the simulation.
 * [ ] Pressing `s` saves the simulation's state and input settings to a JSON file.

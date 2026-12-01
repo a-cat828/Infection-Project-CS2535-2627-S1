@@ -2,7 +2,7 @@ import pygame
 import Behaviour as B
 def play():
     def run_sim():
-        pass
+        B.day()
 
 
 

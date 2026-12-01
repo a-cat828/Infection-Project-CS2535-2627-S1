@@ -12,11 +12,11 @@ def make_pop_dictionary():
     global population
     population = [
     ]
-    for i in int(I.people-1):
+    for i in range(I.people):
         population.append({"person":int(I.people), "x position": 0, "y position": 0, "x speed": 0, "y speed": 0,"status":"", "immune":False},)
 
 def make_immune():
-    for i in int(I.pop_of_immunity) * int(I.people):
+    for i in range(int(int(I.pop_of_immunity)/100 * int(I.people))):
         population[i]["immune"] = True
 
 # do not use, use Infection_checks() insted
@@ -29,12 +29,18 @@ def successfully_infected():
 
 def Infection_checks():
     global population, combination
-    for combination in product(population,population):
-        if population[combination[0]]["status"] == "dead" or population[combination[1]]["status"] == "dead"  or population[combination[0]]["status"] == "recovered" or population[combination[1]]["status"] == "recovered" :
+    combinations = []
+
+    for i in range(len(population)):
+        for j in range(i + 1, len(population)):
+            combinations.append([i, j])
+
+    for combination in combinations:
+        if population[combinations[i][0]]["status"] == "dead" or population[combinations[i][1]]["status"] == "dead"  or population[combinations[i][0]]["status"] == "recovered" or population[combinations[i][1]]["status"] == "recovered" :
             pass
-        elif (population[combination[0]]["status"] == "infected" or population[combination[1]]["status"] == "infected") and ((abs(population[combination[0]]["x posititon"] - population[combination[1]]["x posititon"]) >= I.transmissibility) or (abs(population[combination[0]]["y posititon"] - population[combination[1]]["y posititon"]) >= I.transmissibility)):
-            population[combination[0]]["status"] = "infected"
-            population[combination[1]]["status"] = "infected"
+        elif (population[combinations[i][0]]["status"] == "infected" or population[combinations[i][1]]["status"] == "infected") and ((abs(population[combinations[i][0]]["x posititon"] - population[combinations[i][1]]["x posititon"]) >= I.transmissibility) or (abs(population[combinations[i][0]]["y posititon"] - population[combinations[i][1]]["y posititon"]) >= I.transmissibility)):
+            population[combinations[i][0]]["status"] = "infected"
+            population[combinations[i][1]]["status"] = "infected"
             successfully_infected()
 def death():
     for i in len(population):
@@ -72,13 +78,13 @@ def day_start():
     check_pop()
     the_text()
 def make_pop_pygame():
-    for i in len(population):
+    for i in range(len(population)):
         if population[i]["status"] == "":
-            centre = (population[i]["x position"], population[i]["Y position"])
+            centre = (population[i]["x position"], population[i]["y position"])
             radius = 1
             fill_colour = (0, 150, 0)
             stroke_colour = (0, 150, 0)
-            stroke_width = 0.1
+            stroke_width = 1
 
             # Fill first, then draw the outline over the fill.
             pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
@@ -88,7 +94,7 @@ def make_pop_pygame():
             radius = 1
             fill_colour = (150, 0, 0)
             stroke_colour = (0, 0, 0)
-            stroke_width = 0.1
+            stroke_width = 1
 
             # Fill first, then draw the outline over the fill.
             pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
@@ -98,7 +104,7 @@ def make_pop_pygame():
             radius = 1
             fill_colour = (0, 0, 0)
             stroke_colour = (0, 0, 0)
-            stroke_width = 0.1
+            stroke_width = 1
 
             # Fill first, then draw the outline over the fill.
             pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
@@ -108,18 +114,18 @@ def make_pop_pygame():
             radius = 1
             fill_colour = (255, 236, 64)
             stroke_colour = (225, 236, 64)
-            stroke_width = 0.1
+            stroke_width = 1
 
             # Fill first, then draw the outline over the fill.
             pygame.draw.circle(pygame.display.set_mode((800, 600)), fill_colour, centre, radius, width=0)
             pygame.draw.circle(pygame.display.set_mode((800, 600)), stroke_colour, centre, radius, width=stroke_width)
 def randomly_selected_positions():
-    for i in len(population):
+    for i in range(len(population)):
         population[i]["x posititon"] =random.randint(0,800)
         population[i]["y posititon"] = random.randint(0, 600)
 
 def randomly_move():
-    for i in len(population):
+    for i in range(len(population)):
         if population[i]["status"] == "dead":
             pass
         else:
@@ -127,7 +133,11 @@ def randomly_move():
             population[i]["y posititon"] =population[i]["y posititon"] + random.randint(-5, 5)
 def check_pop():
     global num_infected, num_recovered, num_normal, num_dead
-    for i in len(population):
+    num_infected =0
+    num_dead = 0
+    num_normal = 0
+    num_recovered = 0
+    for i in range(len(population)):
         if population[i]["status"] == "infected":
             num_infected = num_infected + 1
         elif population[i]["status"] == "dead":

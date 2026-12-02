@@ -1,13 +1,18 @@
 import pygame
 import Behaviour as B
 def play():
+    pygame.init()
+    pygame.font.init()
     def run_sim():
+        print("runing")
         B.day()
+        print("the thing is done")
 
 
 
 
     pygame.init()
+    pygame.font.init()
     screen = pygame.display.set_mode((800, 600))
     pygame.display.set_caption("My Project")
     clock = pygame.time.Clock()
@@ -25,5 +30,6 @@ def play():
         run_sim()
         pygame.display.flip()
         clock.tick(60)  # Limit the loop to 60 frames per second.
+
 
     pygame.quit()

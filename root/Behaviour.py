@@ -2,12 +2,16 @@ from pygame.examples.headless_no_windows_needed import screen
 
 import intups as I
 import random
-from itertools import product
+import Pygame_things as P
 import time
 import pygame
 def run():
     global start_time
     start_time = time.strftime("%S")
+    pygame.init()
+    pygame.font.init()
+    P.play()
+    day()
 def make_pop_dictionary():
     global population
     population = [
@@ -43,20 +47,20 @@ def Infection_checks():
             population[combinations[i][1]]["status"] = "infected"
             successfully_infected()
 def death():
-    for i in len(population):
+    for i in range(len(population)):
         if population[i]["status"] == "infected" and I.lethality <=random.randint(1,100):
             population[i]["status"] = "dead"
 
 def recovery():
-    for i in len(population):
+    for i in range(len(population)):
         if population[i]["status"] == "infected" and I.recoverability <=random.randint(1,100):
             population[i]["status"] = "recovered"
 
 def day():
     day_num = 0
-    while True:
-        day_start()
-        if int(time.strftime("%S")) - int(start_time) == 5:
+
+    day_start()
+    if int(time.strftime("%S")) - int(start_time) == 5:
             day_end()
             day_num = day_num + 1
             screen.blit(pygame.font.SysFont(None, 36).render(f"day number = {day_num}", True, (225, 225, 225)),

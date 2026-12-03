@@ -1,12 +1,13 @@
 import pygame
 import Behaviour as B
+import time
 def play():
+    print("playing")
     pygame.init()
     pygame.font.init()
+    start_time = time.strftime("%S")
     def run_sim():
         print("runing")
-        B.day()
-        print("the thing is done")
 
 
 
